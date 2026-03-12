@@ -1,0 +1,322 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Space+Grotesk:wght@400;500;600;700&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* University Attendance Management System - Design System
+   Professional academic aesthetic with deep navy blues and teal accents
+   All colors in HSL format */
+
+@layer base {
+  :root {
+    /* Core backgrounds */
+    --background: 210 25% 98%;
+    --foreground: 222 47% 11%;
+
+    /* Card surfaces */
+    --card: 0 0% 100%;
+    --card-foreground: 222 47% 11%;
+
+    /* Popovers and dropdowns */
+    --popover: 0 0% 100%;
+    --popover-foreground: 222 47% 11%;
+
+    /* Primary - Deep Navy */
+    --primary: 222 47% 18%;
+    --primary-foreground: 210 40% 98%;
+
+    /* Secondary - Soft Blue Gray */
+    --secondary: 214 32% 91%;
+    --secondary-foreground: 222 47% 18%;
+
+    /* Muted surfaces */
+    --muted: 214 32% 95%;
+    --muted-foreground: 215 20% 45%;
+
+    /* Accent - Teal */
+    --accent: 174 62% 40%;
+    --accent-foreground: 0 0% 100%;
+
+    /* Destructive - Red */
+    --destructive: 0 72% 51%;
+    --destructive-foreground: 0 0% 100%;
+
+    /* Success - Green */
+    --success: 142 71% 45%;
+    --success-foreground: 0 0% 100%;
+
+    /* Warning - Amber */
+    --warning: 38 92% 50%;
+    --warning-foreground: 0 0% 100%;
+
+    /* Info - Blue */
+    --info: 217 91% 60%;
+    --info-foreground: 0 0% 100%;
+
+    /* Borders and inputs */
+    --border: 214 32% 85%;
+    --input: 214 32% 91%;
+    --ring: 222 47% 18%;
+
+    /* Border radius */
+    --radius: 0.625rem;
+
+    /* Sidebar */
+    --sidebar-background: 222 47% 14%;
+    --sidebar-foreground: 210 40% 96%;
+    --sidebar-primary: 174 62% 50%;
+    --sidebar-primary-foreground: 0 0% 100%;
+    --sidebar-accent: 222 47% 22%;
+    --sidebar-accent-foreground: 210 40% 96%;
+    --sidebar-border: 222 47% 22%;
+    --sidebar-ring: 174 62% 50%;
+
+    /* Role-specific colors */
+    --role-admin: 280 65% 52%;
+    --role-lecturer: 217 91% 50%;
+    --role-student: 142 71% 45%;
+
+    /* Attendance status colors */
+    --status-present: 142 71% 45%;
+    --status-absent: 0 72% 51%;
+    --status-late: 38 92% 50%;
+    --status-excused: 217 91% 60%;
+
+    /* Gradients */
+    --gradient-primary: linear-gradient(135deg, hsl(222 47% 18%), hsl(222 47% 28%));
+    --gradient-accent: linear-gradient(135deg, hsl(174 62% 40%), hsl(174 62% 50%));
+    --gradient-hero: linear-gradient(135deg, hsl(222 47% 14%), hsl(222 47% 22%), hsl(174 62% 35%));
+    --gradient-card: linear-gradient(145deg, hsl(0 0% 100%), hsl(210 25% 98%));
+
+    /* Shadows */
+    --shadow-sm: 0 1px 2px 0 hsl(222 47% 11% / 0.05);
+    --shadow-md: 0 4px 6px -1px hsl(222 47% 11% / 0.08), 0 2px 4px -1px hsl(222 47% 11% / 0.04);
+    --shadow-lg: 0 10px 15px -3px hsl(222 47% 11% / 0.1), 0 4px 6px -2px hsl(222 47% 11% / 0.05);
+    --shadow-xl: 0 20px 25px -5px hsl(222 47% 11% / 0.1), 0 10px 10px -5px hsl(222 47% 11% / 0.04);
+    --shadow-glow: 0 0 20px hsl(174 62% 40% / 0.3);
+
+    /* Hero text - always light for dark hero backgrounds */
+    --hero-foreground: 0 0% 100%;
+    --hero-foreground-muted: 210 40% 90%;
+  }
+
+  .dark {
+    --background: 222 47% 8%;
+    --foreground: 210 40% 96%;
+
+    --card: 222 47% 11%;
+    --card-foreground: 210 40% 96%;
+
+    --popover: 222 47% 11%;
+    --popover-foreground: 210 40% 96%;
+
+    --primary: 210 40% 96%;
+    --primary-foreground: 222 47% 11%;
+
+    --secondary: 222 47% 18%;
+    --secondary-foreground: 210 40% 96%;
+
+    --muted: 222 47% 18%;
+    --muted-foreground: 215 20% 60%;
+
+    --accent: 174 62% 45%;
+    --accent-foreground: 0 0% 100%;
+
+    --destructive: 0 62% 45%;
+    --destructive-foreground: 0 0% 100%;
+
+    --border: 222 47% 22%;
+    --input: 222 47% 18%;
+    --ring: 174 62% 50%;
+
+    --sidebar-background: 222 47% 8%;
+    --sidebar-foreground: 210 40% 96%;
+    --sidebar-primary: 174 62% 50%;
+    --sidebar-primary-foreground: 0 0% 100%;
+    --sidebar-accent: 222 47% 15%;
+    --sidebar-accent-foreground: 210 40% 96%;
+    --sidebar-border: 222 47% 18%;
+    --sidebar-ring: 174 62% 50%;
+
+    /* Hero text - stays light even in dark mode */
+    --hero-foreground: 0 0% 100%;
+    --hero-foreground-muted: 210 40% 85%;
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+
+  body {
+    @apply bg-background text-foreground antialiased;
+    font-family: 'Inter', system-ui, sans-serif;
+  }
+
+  h1, h2, h3, h4, h5, h6 {
+    font-family: 'Space Grotesk', system-ui, sans-serif;
+    @apply font-semibold tracking-tight;
+  }
+}
+
+@layer components {
+  /* Dashboard card styles */
+  .dashboard-card {
+    @apply bg-card rounded-lg border border-border p-6;
+    box-shadow: var(--shadow-md);
+    transition: box-shadow 0.2s ease, transform 0.2s ease;
+  }
+
+  .dashboard-card:hover {
+    box-shadow: var(--shadow-lg);
+    transform: translateY(-2px);
+  }
+
+  /* Stats card */
+  .stats-card {
+    @apply dashboard-card relative overflow-hidden;
+  }
+
+  .stats-card::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: 4px;
+    background: var(--gradient-accent);
+  }
+
+  /* Role badges */
+  .role-badge {
+    @apply inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-sm font-medium;
+  }
+
+  .role-badge-admin {
+    @apply role-badge;
+    background: hsl(var(--role-admin) / 0.15);
+    color: hsl(var(--role-admin));
+  }
+
+  .role-badge-lecturer {
+    @apply role-badge;
+    background: hsl(var(--role-lecturer) / 0.15);
+    color: hsl(var(--role-lecturer));
+  }
+
+  .role-badge-student {
+    @apply role-badge;
+    background: hsl(var(--role-student) / 0.15);
+    color: hsl(var(--role-student));
+  }
+
+  /* Attendance status badges */
+  .status-badge {
+    @apply inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full text-xs font-medium;
+  }
+
+  .status-present {
+    @apply status-badge;
+    background: hsl(var(--status-present) / 0.15);
+    color: hsl(var(--status-present));
+  }
+
+  .status-absent {
+    @apply status-badge;
+    background: hsl(var(--status-absent) / 0.15);
+    color: hsl(var(--status-absent));
+  }
+
+  .status-late {
+    @apply status-badge;
+    background: hsl(var(--status-late) / 0.15);
+    color: hsl(var(--status-late));
+  }
+
+  .status-excused {
+    @apply status-badge;
+    background: hsl(var(--status-excused) / 0.15);
+    color: hsl(var(--status-excused));
+  }
+
+  /* Hero gradient background */
+  .hero-gradient {
+    background: linear-gradient(135deg, hsl(222 47% 11%), hsl(222 47% 16%), hsl(222 47% 20%));
+  }
+
+  /* Animated background pattern */
+  .pattern-grid {
+    background-image: 
+      linear-gradient(hsl(var(--border) / 0.5) 1px, transparent 1px),
+      linear-gradient(90deg, hsl(var(--border) / 0.5) 1px, transparent 1px);
+    background-size: 60px 60px;
+  }
+
+  /* Glass effect */
+  .glass {
+    background: hsl(var(--background) / 0.8);
+    backdrop-filter: blur(12px);
+    border: 1px solid hsl(var(--border) / 0.5);
+  }
+
+  /* Session status indicators */
+  .session-active {
+    @apply relative;
+  }
+
+  .session-active::before {
+    content: '';
+    @apply absolute -left-2 top-1/2 -translate-y-1/2 w-2 h-2 rounded-full bg-success animate-pulse;
+  }
+
+  /* Pulse animation */
+  .pulse-ring {
+    animation: pulse-ring 1.5s cubic-bezier(0.215, 0.61, 0.355, 1) infinite;
+  }
+
+  @keyframes pulse-ring {
+    0% {
+      box-shadow: 0 0 0 0 hsl(var(--accent) / 0.4);
+    }
+    70% {
+      box-shadow: 0 0 0 10px hsl(var(--accent) / 0);
+    }
+    100% {
+      box-shadow: 0 0 0 0 hsl(var(--accent) / 0);
+    }
+  }
+
+  /* Fade in animation */
+  .fade-in {
+    animation: fadeIn 0.3s ease-out;
+  }
+
+  @keyframes fadeIn {
+    from {
+      opacity: 0;
+      transform: translateY(10px);
+    }
+    to {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  }
+
+  /* Slide in animation */
+  .slide-in-right {
+    animation: slideInRight 0.3s ease-out;
+  }
+
+  @keyframes slideInRight {
+    from {
+      opacity: 0;
+      transform: translateX(20px);
+    }
+    to {
+      opacity: 1;
+      transform: translateX(0);
+    }
+  }
+}

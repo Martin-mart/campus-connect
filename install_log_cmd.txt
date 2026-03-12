@@ -1,0 +1,21 @@
+npm error code ERESOLVE
+npm error ERESOLVE unable to resolve dependency tree
+npm error
+npm error While resolving: vite_react_shadcn_ts@0.0.0
+npm error Found: @capacitor/core@8.1.0
+npm error node_modules/@capacitor/core
+npm error   @capacitor/core@"^8.0.2" from the root project
+npm error
+npm error Could not resolve dependency:
+npm error peer @capacitor/core@"^6.0.0" from @capacitor-mlkit/barcode-scanning@6.2.0
+npm error node_modules/@capacitor-mlkit/barcode-scanning
+npm error   @capacitor-mlkit/barcode-scanning@"^6.2.0" from the root project
+npm error
+npm error Fix the upstream dependency conflict, or retry
+npm error this command with --force or --legacy-peer-deps
+npm error to accept an incorrect (and potentially broken) dependency resolution.
+npm error
+npm error
+npm error For a full report see:
+npm error C:\Users\User\AppData\Local\npm-cache\_logs\2026-02-17T08_11_24_756Z-eresolve-report.txt
+npm error A complete log of this run can be found in: C:\Users\User\AppData\Local\npm-cache\_logs\2026-02-17T08_11_24_756Z-debug-0.log
